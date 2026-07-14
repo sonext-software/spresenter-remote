@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: theme('colors.bg');
+    color: theme('colors.text');
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  /* Reusable iOS-style switch */
+  .toggle {
+    @apply relative w-10 h-[22px] rounded-full bg-elev2 transition-colors flex-shrink-0;
+  }
+  .toggle.on {
+    @apply bg-ok;
+  }
+  .toggle::after {
+    content: '';
+    @apply absolute top-0.5 left-0.5 w-[18px] h-[18px] rounded-full bg-white transition-transform;
+  }
+  .toggle.on::after {
+    transform: translateX(18px);
+  }
+
+  /* Opacity slider */
+  input[type='range'] {
+    accent-color: theme('colors.accent');
+  }
+}
