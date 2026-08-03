@@ -2,7 +2,7 @@ import axios, { AxiosInstance } from 'axios';
 import { Connection, httpBase } from './connection';
 import type { Lyrics } from './music';
 import type {
-  ActiveEventResponse,
+  ActiveSetlistResponse,
   ApiInfo,
   Asset,
   LayerConfig,
@@ -67,8 +67,8 @@ export class SpresenterApi {
       .then((r) => r.data);
   }
 
-  activeEvent() {
-    return this.http.get<ActiveEventResponse>('/event').then((r) => r.data);
+  activeSetlist() {
+    return this.http.get<ActiveSetlistResponse>('/setlist').then((r) => r.data);
   }
 
   assets(params: { type?: string; q?: string } = {}) {

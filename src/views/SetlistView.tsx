@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useApp, defaultLayerForAsset } from '../state/AppContext';
-import { EventSidebar } from '../components/EventSidebar';
+import { SetlistSidebar } from '../components/SetlistSidebar';
 import { AssetContent } from '../components/AssetContent';
 import { NeedsConnection } from './NeedsConnection';
 import type { Asset } from '../types';
 
-export function EventView() {
-  const { api, event, layerConfig, setTargetLayer } = useApp();
+export function SetlistView() {
+  const { api, setlist, layerConfig, setTargetLayer } = useApp();
   const [selected, setSelected] = useState<Asset | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -22,9 +22,9 @@ export function EventView() {
 
   return (
     <div className="flex-1 min-h-0 flex relative">
-      <EventSidebar
+      <SetlistSidebar
         api={api}
-        event={event}
+        setlist={setlist}
         selectedGuid={selected?.guid ?? null}
         onSelect={onSelect}
         open={sidebarOpen}
@@ -38,7 +38,7 @@ export function EventView() {
             className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-dim border border-line bg-elev2 flex-shrink-0"
           >
             <span className="text-base leading-none">☰</span>
-            {selected ? 'Itens' : 'Ver itens do evento'}
+            {selected ? 'Itens' : 'Ver itens da setlist'}
           </button>
           {selected && (
             <span className="text-[13px] truncate min-w-0">{selected.title || '(sem título)'}</span>

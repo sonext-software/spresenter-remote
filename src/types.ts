@@ -15,16 +15,17 @@ export interface Schedule {
   assets: Asset[];
 }
 
-export interface SpresenterEvent {
+export interface SpresenterSetlist {
   title?: string;
   id?: string;
   schedules?: Schedule[];
   assets?: Asset[];
 }
 
-export interface ActiveEventResponse {
+/** GET /api/v1/setlist */
+export interface ActiveSetlistResponse {
   active: boolean;
-  event?: SpresenterEvent;
+  setlist?: SpresenterSetlist;
 }
 
 export interface VirtualOutput {

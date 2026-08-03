@@ -12,7 +12,7 @@ export function LayersView() {
     <div className="flex-1 min-h-0 overflow-y-auto p-4">
       <div className="text-[13px] text-dim bg-elev border border-line rounded-lg px-3 py-2.5 mb-3.5">
         Toque numa camada para defini-la como <b className="text-text">destino</b> — é para onde as estrofes e assets
-        do evento serão enviados.
+        da setlist serão enviados.
       </div>
 
       {/* Output selector */}

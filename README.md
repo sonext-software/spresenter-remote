@@ -5,14 +5,14 @@ top of the public [`/api/v1`](../spresenter-api) API. Styled with Tailwind CSS.
 
 From any device on the same network it lets you:
 
-- Browse the **active event**'s assets in the sidebar (with thumbnails).
+- Browse the **active setlist**'s assets in the sidebar (with thumbnails).
 - **Send an asset live** to a layer of an output (select the asset → tap *Send*
   on the target layer). Songs expose their verses individually.
 - **Control each output's layers**: visibility, opacity and clear.
 - Reflect changes made in the app or by other controllers **in real time**
   (WebSocket).
 
-The UI is responsive: on desktop the event list is a fixed sidebar; on mobile it
+The UI is responsive: on desktop the setlist item list is a fixed sidebar; on mobile it
 becomes a slide-in drawer opened from the top bar.
 
 ## Requirements
@@ -20,7 +20,7 @@ becomes a slide-in drawer opened from the top bar.
 1. Spresenter running on the network, with **Settings → API → external API
    enabled**.
 2. A **token** with the scopes: `outputs:read`, `live:read`, `live:write`,
-   `assets:read`, `events:read` (and optionally `media:*`, `timer:*`).
+   `assets:read`, `setlists:read` (and optionally `media:*`, `timer:*`).
 
 Tip: enabling **Settings → Remote** in Spresenter serves this controller
 automatically and generates a QR code that embeds the host and token, so the
@@ -56,17 +56,17 @@ src/
     useWs.ts        # WebSocket hook (automatic reconnection)
   components/
     ConnectionForm.tsx
-    EventSidebar.tsx   # active event assets (responsive drawer on mobile)
+    SetlistSidebar.tsx # active setlist assets (responsive drawer on mobile)
     AssetContent.tsx   # selected asset preview + send action
     MusicView.tsx      # song verses with per-verse thumbnails
     LayerCard.tsx      # single layer control (send/visible/opacity/clear)
   views/
-    EventView.tsx      # sidebar + asset content
+    SetlistView.tsx    # sidebar + asset content
     LayersView.tsx     # per-output layer grid
     SettingsView.tsx   # connection settings
     NeedsConnection.tsx
   state/
-    AppContext.tsx     # connection, event, outputs, layers, WS status
+    AppContext.tsx     # connection, setlist, outputs, layers, WS status
   App.tsx              # BrowserRouter + tab navigation
   types.ts
 ```
@@ -77,6 +77,6 @@ src/
   `Authorization: Bearer <token>` (via axios).
 - The WebSocket connects to `ws://<host>:<port>/api/v1/ws?token=…` and, when it
   receives `refresh.live.*` / `refresh.state.*` for the selected output, reloads
-  the layers; `event.updated` reloads the sidebar.
+  the layers; `setlist.updated` reloads the sidebar.
 - If the token is revoked while connected, the socket closes with code `4401`
   and the status becomes "token revoked".

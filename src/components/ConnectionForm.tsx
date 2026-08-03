@@ -68,7 +68,7 @@ export function ConnectionForm({ connection, info, error, onSave }: Props) {
         />
         <div className="text-[11px] text-faint mt-1">
           Crie em Configurações → API no Spresenter. Precisa dos escopos: outputs:read, live:read, live:write, assets:read,
-          events:read.
+          setlists:read.
         </div>
       </div>
 

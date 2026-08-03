@@ -1,9 +1,9 @@
 import type { SpresenterApi } from '../api/client';
-import type { Asset, SpresenterEvent } from '../types';
+import type { Asset, SpresenterSetlist } from '../types';
 
 interface Props {
   api: SpresenterApi;
-  event: SpresenterEvent | null;
+  setlist: SpresenterSetlist | null;
   selectedGuid: string | null;
   onSelect: (asset: Asset) => void;
   /** Drawer open (only relevant on mobile; on desktop the bar is always fixed). */
@@ -48,9 +48,9 @@ function AssetRow({
   );
 }
 
-export function EventSidebar({ api, event, selectedGuid, onSelect, open, onClose }: Props) {
-  const schedules = event?.schedules ?? [];
-  const orphans = event?.assets ?? [];
+export function SetlistSidebar({ api, setlist, selectedGuid, onSelect, open, onClose }: Props) {
+  const schedules = setlist?.schedules ?? [];
+  const orphans = setlist?.assets ?? [];
   const isEmpty = schedules.length === 0 && orphans.length === 0;
 
   return (
@@ -73,7 +73,7 @@ export function EventSidebar({ api, event, selectedGuid, onSelect, open, onClose
       >
         <div className="flex items-center justify-between mb-2 md:block">
           <h2 className="text-xs uppercase tracking-wide text-faint">
-            {event?.title || 'Evento'}
+            {setlist?.title || 'Setlist'}
           </h2>
           <button
             onClick={onClose}
@@ -86,7 +86,7 @@ export function EventSidebar({ api, event, selectedGuid, onSelect, open, onClose
 
       {isEmpty && (
         <div className="text-faint text-[13px] text-center py-10">
-          Nenhum asset no evento ativo.
+          Nenhum asset na setlist ativa.
         </div>
       )}
 

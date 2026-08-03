@@ -11,7 +11,7 @@ import axios from 'axios';
 import { SpresenterApi } from '../api/client';
 import { Connection, loadConnection, saveConnection } from '../api/connection';
 import { useWs, type WsStatus } from '../api/useWs';
-import type { ApiInfo, Asset, LayerConfig, LayerSummary, SpresenterEvent, VirtualOutput, WsMessage } from '../types';
+import type { ApiInfo, Asset, LayerConfig, LayerSummary, SpresenterSetlist, VirtualOutput, WsMessage } from '../types';
 
 /**
  * Default layer for an asset: the layer stored on the asset (`data.layer`) takes
@@ -50,8 +50,8 @@ interface AppState {
   connError: string | null;
   wsStatus: WsStatus;
 
-  event: SpresenterEvent | null;
-  reloadEvent: () => void;
+  setlist: SpresenterSetlist | null;
+  reloadSetlist: () => void;
 
   outputs: VirtualOutput[];
   selectedOutput: number;
@@ -84,7 +84,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const [info, setInfo] = useState<ApiInfo | null>(null);
   const [connError, setConnError] = useState<string | null>(null);
-  const [event, setEvent] = useState<SpresenterEvent | null>(null);
+  const [setlist, setSetlist] = useState<SpresenterSetlist | null>(null);
   const [outputs, setOutputs] = useState<VirtualOutput[]>([]);
   const [selectedOutput, setSelectedOutputState] = useState(0);
   const [layerConfig, setLayerConfig] = useState<LayerConfig[]>([]);
@@ -100,11 +100,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [api, selectedOutput]);
 
-  const reloadEvent = useCallback(async () => {
+  const reloadSetlist = useCallback(async () => {
     if (!api) return;
     try {
-      const r = await api.activeEvent();
-      setEvent(r.active ? r.event ?? null : null);
+      const r = await api.activeSetlist();
+      setSetlist(r.active ? r.setlist ?? null : null);
     } catch {
       /* ignore */
     }
@@ -115,7 +115,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTargetLayer(0);
   }, []);
 
-  // Initial connection: validates the token, loads outputs and the event.
+  // Initial connection: validates the token, loads outputs and the setlist.
   useEffect(() => {
     if (!api) {
       setInfo(null);
@@ -135,7 +135,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (outs.length && !outs.some((o) => o.index === selectedOutput)) {
           setSelectedOutputState(outs[0].index);
         }
-        await reloadEvent();
+        await reloadSetlist();
       } catch (e) {
         if (!cancelled) {
           setConnError(errMsg(e));
@@ -155,14 +155,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const onWsMessage = useCallback(
     (msg: WsMessage) => {
-      if (msg.key === 'event.updated') {
-        reloadEvent();
+      if (msg.key === 'setlist.updated') {
+        reloadSetlist();
         return;
       }
       const m = msg.key.match(/^refresh\.(?:live|state|master)(?:\.go)?\.(\d+)$/);
       if (m && Number(m[1]) === selectedOutput) reloadLayers();
     },
-    [reloadEvent, reloadLayers, selectedOutput],
+    [reloadSetlist, reloadLayers, selectedOutput],
   );
 
   const wsStatus = useWs(api ? connection : null, onWsMessage);
@@ -180,8 +180,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     info,
     connError,
     wsStatus,
-    event,
-    reloadEvent,
+    setlist,
+    reloadSetlist,
     outputs,
     selectedOutput,
     setSelectedOutput,

@@ -1,6 +1,6 @@
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './state/AppContext';
-import { EventView } from './views/EventView';
+import { SetlistView } from './views/SetlistView';
 import { LayersView } from './views/LayersView';
 import { SettingsView } from './views/SettingsView';
 
@@ -24,7 +24,7 @@ function StatusDot() {
 }
 
 const NAV = [
-  { to: '/event', label: 'Evento' },
+  { to: '/setlist', label: 'Setlist' },
   { to: '/layers', label: 'Camadas' },
   { to: '/settings', label: 'Conexão' },
 ];
@@ -55,10 +55,10 @@ function Layout() {
       </nav>
 
       <Routes>
-        <Route path="/event" element={<EventView />} />
+        <Route path="/setlist" element={<SetlistView />} />
         <Route path="/layers" element={<LayersView />} />
         <Route path="/settings" element={<SettingsView />} />
-        <Route path="*" element={<Navigate to="/event" replace />} />
+        <Route path="*" element={<Navigate to="/setlist" replace />} />
       </Routes>
     </div>
   );
